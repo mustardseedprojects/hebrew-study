@@ -104,6 +104,12 @@ button.primary{background:#496b3a;color:white;border-color:#496b3a}
 .chapter-resources strong{display:block;font-size:16px;font-weight:600}
 .chapter-resources p{margin:5px 0 12px;font-size:13px;line-height:1.45}
 .chapter-resource-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #ded3b8;font-size:14px}
+
+.worksheet-switch{max-width:760px;margin:0 auto 28px;padding:0 12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.worksheet-switch button{flex:1 1 220px;border:1px solid #9c8a62;border-radius:3px;color:var(--deep);background:var(--paper);font-size:17px}
+.worksheet-switch button[aria-pressed="true"]{background:var(--deep);color:#fffaf0;border-color:var(--deep)}
+.review-card{max-width:760px;margin:18px auto;padding:20px;border:1px solid #c8b681;background:#fffdf7}
+.review-card h4{margin:0 0 8px;color:var(--deep);font-size:21px;font-weight:400}.review-card p{line-height:1.5;margin:0 0 15px}.review-actions{display:flex;gap:10px;flex-wrap:wrap}
 </style></head><body>
 <header><h1>HEBREW STUDY</h1><p>His Word • His Covenant • His Kingdom</p></header>
 <nav><a href="index.html">Home</a><a href="Hebrew-Letter-Practice.html">Letter Practice</a><a href="Hebrew-Study-Step-4B-Learn-Hebrew-WORKING.html">Learn Hebrew</a><a href="Hebrew-Study-Step-5B-Practice-Verses-WORKING.html">Practice Verses</a><a href="Hebrew-Study-Step-6B-Worksheets-WORKING.html" aria-current="page">Worksheets</a><a href="Hebrew-Study-Step-7B-Bible-Study-WORKING.html">Bible Study</a><a href="Hebrew-Study-How-to-Use.html">How to Use</a><a href="Hebrew-Study-About.html">About</a></nav>
@@ -114,7 +120,11 @@ button.primary{background:#496b3a;color:white;border-color:#496b3a}
     <p>Choose a book, then a chapter, to find the worksheet for the verse you are working on. Each verse worksheet follows the same learning progression used throughout the site—from the Hebrew letters, through words and phrases, to the whole verse.</p>
   </section>
 
-  <section class="lesson-area">
+  <div class="worksheet-switch" role="group" aria-label="Worksheet category">
+    <button type="button" id="show-verses" aria-pressed="true" aria-controls="verse-worksheets">Verse Worksheets</button>
+    <button type="button" id="show-review" aria-pressed="false" aria-controls="review-application">Review &amp; Application</button>
+  </div>
+  <section class="lesson-area" id="verse-worksheets">
     <div class="lesson-heading">
       <span>OLD TESTAMENT</span>
       <h3>Worksheet Library</h3>
@@ -199,6 +209,14 @@ button.primary{background:#496b3a;color:white;border-color:#496b3a}
       </div>
     </div>
   </section>
+  <section class="lesson-area" id="review-application" hidden>
+    <div class="lesson-heading"><span>OLD TESTAMENT</span><h3>Review &amp; Application</h3><p>Apply what you have learned through phrase matching, grammar, comprehension and translation practice.</p></div>
+    <div class="review-card">
+      <h4>Genesis 1:1–9 — Hebrew Phrase Matching</h4>
+      <p>Practice recognizing complete Hebrew phrases and matching them to their English meanings.</p>
+      <div class="review-actions"><a class="worksheet-link" href="genesis-1-1-9-phrase-matching.html">Practice Online</a><a class="worksheet-link" href="genesis-1-1-9-phrase-matching.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+    </div>
+  </section>
 </main>
 <footer><strong>HIS WORD • HIS COVENANT • HIS KINGDOM</strong><div>It all started with His Word.</div></footer>
 
@@ -224,6 +242,19 @@ chapterButton.addEventListener("click", () => {
   chapterButton.setAttribute("aria-expanded", String(!open));
   verseList.hidden = open;
 });
+
+const showVerses = document.getElementById("show-verses");
+const showReview = document.getElementById("show-review");
+function selectWorksheetCategory(review) {
+  document.getElementById("verse-worksheets").hidden = review;
+  document.getElementById("review-application").hidden = !review;
+  showVerses.setAttribute("aria-pressed", String(!review));
+  showReview.setAttribute("aria-pressed", String(review));
+  document.querySelector(".learn-intro h2").textContent = review ? "Review & Application" : "Find the Verse You’re Studying";
+  document.querySelector(".learn-intro p").textContent = review ? "Build confidence reading and understanding Biblical Hebrew through practical exercises." : "Choose a book, then a chapter, to find the worksheet for the verse you are working on. Each verse worksheet follows the same learning progression used throughout the site—from the Hebrew letters, through words and phrases, to the whole verse.";
+}
+showVerses.addEventListener("click", () => selectWorksheetCategory(false));
+showReview.addEventListener("click", () => selectWorksheetCategory(true));
 </script>
 
 </body></html>
