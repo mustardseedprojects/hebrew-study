@@ -185,7 +185,7 @@ function cleanHebrew(s){
 
 function audioError(err,src){
   console.error("Audio playback failed:",src,err);
-  alert("The audio file could not play on this phone.\n\n"+src+"\n\n"+(err&&err.message?err.message:"Unknown audio error"));
+  alert("The audio file could not play on this device.\n\n"+src+"\n\n"+(err&&err.message?err.message:"Unknown audio error"));
 }
 
 function stopSpeech(){
