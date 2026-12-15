@@ -175,6 +175,8 @@ function startMobileAudio(src,token,onend,rate=1){
   mobileAudio.pause();
   mobileAudio.onended=null;
   mobileAudio.onerror=null;
+  mobileAudio.defaultPlaybackRate=rate;
+  mobileAudio.preservesPitch=true;
   mobileAudio.src=src;
   mobileAudio.playbackRate=rate;
   mobileAudio.load();
@@ -226,7 +228,7 @@ function playNiqqud(){
 }
 
 function normal(){
-  if(chapter>1)return playRecording(1.35);
+  if(chapter>1)return playRecording(0.85);
   const c=cards[idx];
   if(!c)return;
   if(c.type==="reading"){
@@ -246,7 +248,7 @@ function normal(){
 }
 
 function slow(){
-  if(chapter>1)return playRecording(1);
+  if(chapter>1)return playRecording(0.60);
   const card=cards[idx];
   if(card && card.type==="verse" && card.v>=12){
     const entry=card.final ? normalManifest?.verses[String(card.v)] : phraseManifest?.[card.id];
@@ -305,7 +307,7 @@ async function switchChapter(n, initialVerse="all"){
     const blobs=audio.map(b=>new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:'audio/mpeg'}));
     clips=blobs.map(b=>URL.createObjectURL(b));
     $("normal").disabled=$("slow").disabled=false;
-    note.textContent=(n===24?'Verses 1–39 available. ':'')+'Whole verses only. Slow Practice plays the original recording. Normal plays it faster.';
+    note.textContent=(n===24?'Verses 1–39 available. ':'')+'Whole verses • Normal 0.85× · Slow Practice 0.60×';
   }catch(err){
     if(request!==loadId)return;
     note.textContent='Could not load the recordings. ';
