@@ -310,6 +310,15 @@ button.primary{background:#496b3a;color:white;border-color:#496b3a}
       <p>Practice Hebrew word order, sentence structure, shared roots, grammar, punctuation and independent translation.</p>
       <div class="review-actions"><a class="worksheet-link" href="genesis-1-11-12-translation-worksheet.html">Practice Online</a><a data-goatcounter-click="pdf-genesis-1-11-12-translation-worksheet.pdf" data-goatcounter-title="PDF click · genesis 1 11 12 translation worksheet" class="worksheet-link" href="genesis-1-11-12-translation-worksheet.pdf" target="_blank" rel="noopener">Download PDF</a></div>
     </div>
+    <div class="review-card" id="genesis-1-12-22">
+      <h4>Genesis 1:12–22 — Phrase Matching and Word Changes</h4>
+      <p>Match Hebrew phrases to the KJV, then compare words like <em>peri</em> and <em>peru</em>. The complete PDF includes three practice sheets and two answer pages with transliterations.</p>
+      <div class="review-actions">
+        <a class="worksheet-link" href="Genesis_1_12-22_Review.pdf" target="_blank" rel="noopener" data-goatcounter-click="pdf-Genesis_1_12-22_Review.pdf" data-goatcounter-title="PDF click · Genesis 1:12–22 Complete Review PDF">Complete Review PDF</a>
+        <a class="worksheet-link" href="Genesis_1_12-22_Practice.pdf" target="_blank" rel="noopener" data-goatcounter-click="pdf-Genesis_1_12-22_Practice.pdf" data-goatcounter-title="PDF click · Genesis 1:12–22 Practice Sheets PDF">Practice Sheets PDF</a>
+        <a class="worksheet-link" href="Genesis_1_12-22_Answers.pdf" target="_blank" rel="noopener" data-goatcounter-click="pdf-Genesis_1_12-22_Answers.pdf" data-goatcounter-title="PDF click · Genesis 1:12–22 Answer Key PDF">Answer Key PDF</a>
+      </div>
+    </div>
   </section>
 </main>
 <footer><strong>HIS WORD • HIS COVENANT • HIS KINGDOM</strong><div>It all started with His Word.</div></footer>
@@ -349,6 +358,14 @@ function selectWorksheetCategory(review) {
 }
 showVerses.addEventListener("click", () => selectWorksheetCategory(false));
 showReview.addEventListener("click", () => selectWorksheetCategory(true));
+function openLinkedReview() {
+  if (location.hash === "#genesis-1-12-22") {
+    selectWorksheetCategory(true);
+    document.getElementById("genesis-1-12-22").scrollIntoView({block: "center"});
+  }
+}
+window.addEventListener("hashchange", openLinkedReview);
+openLinkedReview();
 </script>
 
 </body></html>
