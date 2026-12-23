@@ -70,6 +70,32 @@ footer div{margin-top:5px;opacity:.75;letter-spacing:.04em;font-style:italic}
     .verse-heading{padding-top:0}
   }
 
+
+/* Study catalog: one set of study records, two ways to browse. */
+.study-index{margin:22px 0 14px;padding:19px 20px;background:#f6f0e4;border:1px solid var(--line);border-radius:8px}
+.study-index label{display:block;margin:0 0 7px;font-weight:bold;color:var(--olive-dark)}
+.study-index input{display:block;font:inherit;color:var(--ink);width:100%;padding:11px 12px;border:1px solid #aaa087;border-radius:6px;background:var(--paper)}
+.study-index input:focus-visible,.view-btn:focus-visible,.jump-link:focus-visible,.study-link:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.view-switch{display:flex;gap:5px;margin:15px 0 12px;border:1px solid var(--line);border-radius:7px;padding:4px;background:var(--paper)}
+.view-btn{flex:1;border:1px solid transparent;border-radius:4px;padding:10px 12px;font:700 .9rem Arial,sans-serif;cursor:pointer;color:var(--olive-dark);background:transparent}
+.view-btn[aria-pressed="true"]{background:var(--olive-dark);color:#fffdf8}
+.view-btn:hover:not([aria-pressed="true"]){background:#eae2d0}
+.jump-list{background:transparent;box-shadow:none;justify-content:flex-start;display:flex;flex-wrap:wrap;gap:7px;padding:7px 0 1px}
+.jump-list .jump-link{display:inline-block;border:1px solid #c9ba9b;border-radius:5px;background:var(--paper);color:var(--olive-dark);font:600 .82rem Arial,sans-serif;text-decoration:none;padding:8px 10px;line-height:1.35}
+.jump-list .jump-link:hover{background:#eae2d0}
+.study-count{color:var(--muted);font:400 .83rem Arial,sans-serif;margin:13px 0 0}
+.topic-group{margin-top:30px;scroll-margin-top:20px}
+.topic-group .book-title{margin-bottom:0}
+.topic-group .study-row,.search-results .study-row{padding:17px 0!important;border-bottom:1px solid #e4dcc9!important}
+.topic-group .study-row+.study-row,.search-results .study-row+.study-row{border-top:0!important}
+.topic-group .study-row:last-child,.search-results .study-row:last-child{border-bottom:0!important}
+.topic-group .ref,.search-results .ref{display:block;margin-bottom:5px}
+.book-group{scroll-margin-top:20px}
+.search-results{margin-top:20px}
+.no-results{color:var(--muted);padding:22px 0}
+[hidden]{display:none!important}
+@media(max-width:680px){.study-index{padding:14px}.view-btn{font-size:.86rem}.jump-link{padding:7px 8px}.topic-group .book-title{font-size:1.25rem;letter-spacing:.05em}}
+
 </style>
 </head>
 <body>
@@ -96,15 +122,23 @@ footer div{margin-top:5px;opacity:.75;letter-spacing:.04em;font-style:italic}
     <div class="rule"></div>
   </section>
 
-  <section class="note" style="margin-top:0;margin-bottom:34px">
-    <h3>Our Approach to Scripture</h3>
-    <p>This portion of the site is intentionally Christian. We approach the Bible as the Word of God and study it from that perspective. Our studies look at Biblical Hebrew, historical and cultural context, and connections throughout Scripture, allowing Scripture to help interpret Scripture. Our purpose is not only to understand what the text says, but to grow in our understanding of God, His Word, His Covenant, and His Kingdom.</p>
-  </section>
-
   <section class="library">
     <h3>Studies</h3>
     <p>Our study library will grow as we work our way through Scripture.</p>
 
+    <div class="study-index" id="study-index" hidden>
+      <label for="study-search">Find a Bible study</label>
+      <input id="study-search" type="search" placeholder="Search topics, titles or Scripture (e.g. Jonah, covenant, Genesis 1:21)" autocomplete="off">
+      <div class="view-switch" role="group" aria-label="Browse studies by">
+        <button type="button" class="view-btn" id="by-topic" aria-pressed="true">By Topic</button>
+        <button type="button" class="view-btn" id="by-scripture" aria-pressed="false">By Scripture</button>
+      </div>
+      <nav class="jump-list" id="study-jumps" aria-label="Study index"></nav>
+      <p class="study-count" id="study-count" aria-live="polite"></p>
+    </div>
+    <div id="topic-view" hidden></div>
+    <div id="search-view" class="search-results" hidden></div>
+    <div id="scripture-view">
     <div class="book-group">
       <h3 class="book-title">GENESIS</h3>
 
@@ -238,8 +272,14 @@ footer div{margin-top:5px;opacity:.75;letter-spacing:.04em;font-style:italic}
         </div></div>
       </div>
     </div>
+    </div>
   </section>
 
+
+  <section class="note" style="margin-top:34px;margin-bottom:34px">
+    <h3>Our Approach to Scripture</h3>
+    <p>This portion of the site is intentionally Christian. We approach the Bible as the Word of God and study it from that perspective. Our studies look at Biblical Hebrew, historical and cultural context, and connections throughout Scripture, allowing Scripture to help interpret Scripture. Our purpose is not only to understand what the text says, but to grow in our understanding of God, His Word, His Covenant, and His Kingdom.</p>
+  </section>
 
   <section class="library" style="margin-top:34px" id="interactive-maps">
     <h3>Interactive Maps &amp; Illustrations</h3>
@@ -268,5 +308,83 @@ footer div{margin-top:5px;opacity:.75;letter-spacing:.04em;font-style:italic}
   <strong>HIS WORD • HIS COVENANT • HIS KINGDOM</strong>
   <div>It all started with His Word.</div>
 </footer>
+
+<script>
+(function(){
+  const categories=[
+    ['nature','God’s Nature and Names'],['word','God’s Word and Covenant'],
+    ['creation','Creation and the Heavens'],['kingdom','Kingdom Living'],
+    ['provision','Provision and Multiplication'],['man','Man and God’s Creation'],
+    ['judgment','Judgment and Redemption']
+  ];
+  // Study links and summaries live in the Scripture list. Topic and search views reuse them.
+  const metadata={
+    'Bible-Study-Elohim-DESIGNED-FINAL.html':[['nature','provision'],'Elohim God Creator Jehovah Jireh provision Genesis 22 Golgotha'],
+    'Bible-Study-The-Deep-Tehom-DESIGNED.html':[['creation','judgment'],'Tehom deep waters flood'],
+    'Bible-Study-Tohu-Va-Vohu-Judgment.html':[['judgment','creation'],'Tohu Vavohu formless void Jeremiah 4:23'],
+    'Bible-Study-Let-There-Be-Light-DESIGNED.html':[['creation'],'Or light darkness new creation Christ'],
+    'Bible-Study-Einstein-and-God-DESIGNED.html':[['creation','nature'],'Einstein time light Psalm 90:4'],
+    'Bible-Study-And-God-Saw-DESIGNED.html':[['nature','kingdom'],'Vayar see vision Balaam donkey open eyes'],
+    'Bible-Study-In-the-Midst-Betokh.html':[['kingdom','creation'],'Betokh midst tabernacle presence'],
+    'study6.html':[['kingdom','creation'],'Vayavdel divide separation Genesis 1:4 Genesis 1:6 Genesis 1:7 Genesis 1:9 Genesis 1:10 Leviticus 20:24 Deuteronomy 10:8 John 15 Genesis 12:1 2 Corinthians 5:17'],
+    'whose-seed-is-in-itself.html':[['provision','word'],'seed Zera multiplication provision Isaiah 55:10 Isaiah 55:11'],
+    'heaven-of-heavens.html':[['creation','kingdom'],'Shamayim Hashamayim Shemei heavens holy of holies kingdom prayer 1 Kings 8:27 Matthew 6:9 Matthew 6:10'],
+    'el-gadol.html':[['nature','judgment'],'El Gadol great compassion mercy Jonah Nineveh fish whale Oannes Genesis 1:16 Jonah 1:2 Jonah 1:4 Jonah 1:12 Jonah 1:17 Jonah 2:8 Jonah 2:9 Jonah 2:10 Jonah 3 Psalm 95:3'],
+    'the-name-that-cant-be-spoken.html':[['nature','word'],'YHWH Yahweh Yehovah Yod Heh Vav Heh LORD Adonai name Exodus 3:15 John 17:6 John 17:11 John 17:25 John 17:26 Luke 4:16 Luke 4:21'],
+    'adam-adamah.html':[['man','creation'],'Adam Adamah man ground dust breath soil Genesis 3:19'],
+    'berit-covenant.html':[['word','provision'],'Berit covenant promise relationship Deuteronomy 29:10 Deuteronomy 29:11 Deuteronomy 29:12 Deuteronomy 29:13 Deuteronomy 29:14 Deuteronomy 29:15 Isaiah 46:10'],
+    'rock-of-division.html':[['kingdom','judgment'],'David Saul division sela hammahlekoth 1 Samuel 23:26 1 Samuel 23:27 1 Samuel 23:28'],
+    'psalm-119-aleph-to-tav.html':[['word'],'Psalm Psalms 119 alphabet Aleph Bet Tav acrostic Torah Proverbs 31:10 Proverbs 31:31 2 Timothy 2:15']
+  };
+  const byId=id=>document.getElementById(id);
+  const scripture=byId('scripture-view'), topic=byId('topic-view'), searchView=byId('search-view'), query=byId('study-search'), jumps=byId('study-jumps'), count=byId('study-count'), topicBtn=byId('by-topic'), scriptureBtn=byId('by-scripture');
+  const bookGroups=[...scripture.querySelectorAll('.book-group')];
+  const records=[...scripture.querySelectorAll('.study-row')].map(row=>{
+    const href=row.querySelector('.study-link').getAttribute('href'), key=href.split('?')[0].split('#')[0];
+    const ref=row.closest('.verse-group').querySelector('.verse-heading').textContent.trim();
+    const data=metadata[key]||[[], ''];
+    const topics=data[0].length?data[0]:['other'];
+    const topicNames=categories.filter(c=>topics.includes(c[0])).map(c=>c[1]).join(' ');
+    return {row,ref,topics,terms:row.textContent+' '+ref+' '+topicNames+' '+data[1]};
+  });
+  if(records.some(r=>r.topics.includes('other')))categories.push(['other','Other Studies']);
+  function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+  function cloneRow(record){
+    const row=record.row.cloneNode(true), ref=document.createElement('div');
+    ref.className='ref';ref.textContent=record.ref;row.prepend(ref);return row;
+  }
+  bookGroups.forEach(g=>{g.id='book-'+slug(g.querySelector('.book-title').textContent)});
+  categories.forEach(([key,label])=>{
+    const related=records.filter(r=>r.topics.includes(key));if(!related.length)return;
+    const group=document.createElement('section');group.className='topic-group';group.id='topic-'+key;
+    const heading=document.createElement('h3');heading.className='book-title';heading.textContent=label;group.append(heading);
+    related.forEach(r=>group.append(cloneRow(r)));topic.append(group);
+  });
+  let mode='topic';
+  function normalize(s){return s.normalize('NFD').replace(/[\u0591-\u05BD\u05BF-\u05C7\u0300-\u036F]/g,'').toLowerCase().replace(/\bi\s+samuel\b/g,'1 samuel').replace(/\bpsalms\b/g,'psalm').replace(/[’'–—-]/g,' ').replace(/\s+/g,' ').trim()}
+  function indexLink(target,label){const a=document.createElement('a');a.className='jump-link';a.href='#'+target;a.textContent=label;return a}
+  function update(){
+    const q=normalize(query.value), searching=Boolean(q);
+    topicBtn.setAttribute('aria-pressed',String(mode==='topic'));scriptureBtn.setAttribute('aria-pressed',String(mode==='scripture'));
+    topic.hidden=searching||mode!=='topic';scripture.hidden=searching||mode!=='scripture';searchView.hidden=!searching;
+    jumps.replaceChildren();searchView.replaceChildren();
+    if(searching){
+      const terms=q.split(' ');const matches=records.filter(r=>terms.every(term=>normalize(r.terms).includes(term)));
+      count.textContent=matches.length+' of '+records.length+' studies found';
+      for(const record of matches)searchView.append(cloneRow(record));
+      if(!matches.length){const p=document.createElement('p');p.className='no-results';p.textContent='No studies found. Try another word, topic or Scripture reference.';searchView.append(p)}
+    }else{
+      count.textContent=records.length+' studies';
+      if(mode==='topic')categories.forEach(([key,label])=>{if(byId('topic-'+key))jumps.append(indexLink('topic-'+key,label))});
+      else bookGroups.forEach(g=>jumps.append(indexLink(g.id,g.querySelector('.book-title').textContent)));
+    }
+    jumps.hidden=searching;
+  }
+  topicBtn.addEventListener('click',()=>{mode='topic';query.value='';update()});
+  scriptureBtn.addEventListener('click',()=>{mode='scripture';query.value='';update()});
+  query.addEventListener('input',update);
+  byId('study-index').hidden=false;update();
+})();
+</script>
 </body>
 </html>
